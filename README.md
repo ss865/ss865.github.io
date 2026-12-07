@@ -1,7 +1,7 @@
-[README.md](https://github.com/user-attachments/files/35955733/README.md)
+[README.md](https://github.com/user-attachments/files/35955825/README.md)
 # Sidharth Sreedhar: Data Analytics Portfolio
 
-**🌐 Live site: [ss865.github.io](https://ss865.github.io)**  ·  [Tableau Public](https://public.tableau.com/app/profile/sidharth.sreedhar/vizzes)
+**🌐 Live site: [ss865.github.io](https://ss865.github.io)**  ·  [LinkedIn](https://www.linkedin.com/in/sidharth-sreedhar865)  ·  [Tableau Public](https://public.tableau.com/app/profile/sidharth.sreedhar/vizzes)
 
 Senior at **Saint Joseph's University**, completing a B.S. in Computer Science and a B.S.BA in Business Intelligence & Analytics (May 2027). Currently **Data Analyst Intern, Sales @ Acutec Precision Aerospace**, and previously completed a data apprenticeship at U2X AI.
 
@@ -34,4 +34,4 @@ Senior at **Saint Joseph's University**, completing a B.S. in Computer Science a
 
 **Adding a project:** create `projects/06-name/` with the code and a README, add an entry to `projects.js`, add a row to the table above, then commit and push.
 
-📫 Connect with me on LinkedIn or through the contact links on the [live site](https://ss865.github.io).
+📫 [LinkedIn](https://www.linkedin.com/in/sidharth-sreedhar865) · [Live site](https://ss865.github.io)
