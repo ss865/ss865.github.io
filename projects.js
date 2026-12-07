@@ -20,8 +20,7 @@ window.PROFILE = {
   github: "https://github.com/ss865/ss865.github.io",
   tableau: "https://public.tableau.com/app/profile/sidharth.sreedhar/vizzes",
   linkedin: "https://www.linkedin.com/in/sidharth-sreedhar865",
-  email: "",             // paste your email here
-  resume: ""             // e.g. "assets/Sidharth_Sreedhar_Resume.pdf"
+  email: "sidsreedhar865@gmail.com",             
 };
 
 window.PROJECTS = [
