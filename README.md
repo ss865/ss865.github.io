@@ -19,8 +19,6 @@ Senior at **Saint Joseph's University**, completing a B.S. in Computer Science a
 | 05 | [**Substitution Cipher**](projects/05-substitution-cipher-java) | Encrypt and decrypt messages with a custom key | Java | File-based key, input validation |
 | — | [**Tableau Dashboards**](https://public.tableau.com/app/profile/sidharth.sreedhar/vizzes) | Interactive dashboards | Tableau | Live on Tableau Public |
 
-![Wine sales forecast](projects/01-wine-sales-forecasting/images/05_final_forecast.png)
-
 ---
 
 ## Repo layout
