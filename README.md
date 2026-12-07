@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35955825/README.md)
 # Sidharth Sreedhar: Data Analytics Portfolio
 
 **🌐 Live site: [ss865.github.io](https://ss865.github.io)**  ·  [LinkedIn](https://www.linkedin.com/in/sidharth-sreedhar865)  ·  [Tableau Public](https://public.tableau.com/app/profile/sidharth.sreedhar/vizzes)
