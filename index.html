@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidharth Sreedhar | Departures</title>
+<meta name="description" content="Data analytics portfolio of Sidharth Sreedhar: R, SQL, Python, Tableau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f12; --board:#15181d; --tile:#1f232a; --tile2:#181b21; --line:#2a2f37;
+  --amber:#ffc845; --amber-dim:#a88327; --white:#f2f2ee; --muted:#8a919b; --green:#5fd38a; --red:#ff6b5e;
+  --paper:#fbf8f1; --ink:#1b1d22; --ink2:#5d626b; --accent:#1f4fd1;
+  --mono:'JetBrains Mono',monospace; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);min-height:100vh;
+  background-image:radial-gradient(ellipse at top,#1a1f27 0%,var(--bg) 60%)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.brand small{font:700 12px var(--mono);letter-spacing:.25em;color:var(--amber)}
+.brand h1{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.brand h1 span{color:var(--muted);font-weight:500}
+.clock{text-align:right;font-family:var(--mono)}
+.clock b{display:block;font-size:34px;color:var(--amber);letter-spacing:.06em}
+.clock small{color:var(--muted);font-size:12px;letter-spacing:.15em}
+
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin-bottom:18px;
+  font:500 13px var(--mono);color:var(--muted);white-space:nowrap}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
+.ticker em{color:var(--amber);font-style:normal}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* ---------- terminals (filters) ---------- */
+.terms{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.terms label{font:700 11px var(--mono);color:var(--muted);letter-spacing:.2em;margin-right:4px}
+.term{font:700 12px var(--mono);letter-spacing:.08em;padding:6px 11px;border-radius:4px;border:1px solid var(--line);
+  background:var(--tile2);color:var(--muted);cursor:pointer;text-transform:uppercase}
+.term:hover{color:var(--white)}
+.term.on{background:var(--amber);color:#111;border-color:var(--amber)}
+
+/* ---------- split-flap board ---------- */
+.board{background:var(--board);border:1px solid var(--line);border-radius:10px;padding:14px 14px 8px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04)}
+.row{display:grid;grid-template-columns:var(--cols);gap:14px;align-items:center;padding:7px 8px;border-radius:6px}
+.row.head{font:700 11px var(--mono);letter-spacing:.2em;color:var(--amber-dim);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.row.flight{cursor:pointer;transition:background .15s}
+.row.flight:hover,.row.flight:focus-visible{background:#1b1f26;outline:none}
+.row.flight.sel{background:#232833;box-shadow:inset 3px 0 0 var(--amber)}
+.board{--fs:clamp(12px,1.3vw,15px);--cols:calc(5 * (1.05 * var(--fs) + 2px)) calc(5 * (1.05 * var(--fs) + 2px)) 1fr calc(6 * (1.05 * var(--fs) + 2px)) calc(10 * (1.05 * var(--fs) + 2px))}
+.flap{display:flex;gap:2px;overflow:hidden}
+.c{position:relative;display:inline-grid;place-items:center;width:1.05em;height:1.5em;background:var(--tile);border-radius:2px;
+  font:700 var(--fs)/1 var(--mono);color:var(--white);flex-shrink:0}
+.c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.c.y{color:var(--amber)} .c.g{color:var(--green)} .c.r{color:var(--red)}
+.c.spin{animation:spin .07s linear infinite}
+@keyframes spin{50%{transform:scaleY(.85)}}
+.blink .c{animation:bl 1.4s steps(1) infinite}
+@keyframes bl{50%{opacity:.35}}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:500 12px var(--mono);color:var(--muted);padding:10px 8px 4px}
+.foot button{background:none;border:none;color:var(--amber);font:inherit;cursor:pointer;text-decoration:underline}
+
+/* ---------- boarding pass ---------- */
+.pass{margin-top:30px;display:grid;grid-template-columns:1fr 250px;background:var(--paper);color:var(--ink);border-radius:16px;
+  overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,.55);animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.pass .main{padding:26px 30px 28px}
+.pass .stub{border-left:2px dashed #cfc8b8;padding:26px 22px;position:relative;background:#f4efe3;display:flex;flex-direction:column;gap:14px}
+.pass .stub::before,.pass .stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.pass .stub::before{top:-12px} .pass .stub::after{bottom:-12px}
+.band{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 11px var(--mono);letter-spacing:.2em;color:var(--ink2);
+  border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.band b{color:var(--accent)}
+.route{display:flex;align-items:center;gap:14px;margin-bottom:6px;font:800 30px var(--mono)}
+.route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--ink2) 0 6px,transparent 6px 12px);position:relative}
+.route i::after{content:"✈";position:absolute;right:-4px;top:-13px;font-size:18px;font-style:normal;color:var(--accent)}
+.route small{display:block;font:500 10px var(--sans);color:var(--ink2);letter-spacing:.05em}
+.pass h2{font-size:23px;line-height:1.25;margin:14px 0 8px}
+.q{background:#efe9da;border-left:4px solid var(--accent);padding:9px 13px;border-radius:0 6px 6px 0;font-weight:600;margin:10px 0 12px;font-size:14.5px}
+.pass p{color:#33363d;font-size:14.5px;line-height:1.6}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
+.field{border:1.5px solid #d9d2c2;border-radius:8px;padding:9px 12px;background:#fff}
+.field small{display:block;font:700 10px var(--mono);letter-spacing:.15em;color:var(--ink2);text-transform:uppercase}
+.field b{font:800 22px var(--mono);color:var(--ink)}
+.sect{font:700 11px var(--mono);letter-spacing:.2em;color:var(--ink2);margin:18px 0 8px}
+.pass ul{margin-left:18px;font-size:14.5px;line-height:1.6;color:#33363d}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.shot{background:#fff;border:1.5px solid #e2dccd;border-radius:8px;padding:6px;cursor:zoom-in}
+.shot img{width:100%;display:block;border-radius:4px}
+.shot span{display:block;font:500 11.5px var(--sans);color:var(--ink2);padding:5px 2px 1px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{font:700 13px var(--sans);padding:10px 16px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none}
+.btn:hover{background:var(--accent)}
+.stub .lbl{font:700 10px var(--mono);letter-spacing:.18em;color:var(--ink2)}
+.stub .val{font:800 17px var(--mono);color:var(--ink);word-break:break-word}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font:700 11px var(--mono);padding:3px 8px;border-radius:4px;background:var(--ink);color:#fff}
+.barcode{margin-top:auto;height:62px;border-radius:2px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+.close{background:none;border:none;font:700 12px var(--mono);letter-spacing:.1em;color:var(--ink2);cursor:pointer}
+.close:hover{color:var(--accent)}
+
+/* ---------- passenger (about) ---------- */
+.pax{margin-top:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.card{background:var(--board);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font:700 11px var(--mono);letter-spacing:.22em;color:var(--amber);margin-bottom:12px}
+.card p{color:#c9ccd1;font-size:14.5px;line-height:1.6;margin-bottom:8px}
+.card p b{color:var(--white)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:8px;
+  font:700 13px var(--mono);text-decoration:none;background:var(--tile2)}
+.links a:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;padding:24px;z-index:9;cursor:zoom-out}
+.lb.on{display:grid} .lb img{max-width:100%;max-height:90vh;border-radius:8px;background:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .board{--fs:10.5px;--cols:calc(5 * (1.05 * var(--fs) + 2px)) 1fr}
+  .board{padding:12px 8px 6px} .row{gap:10px;padding:7px 4px}
+  .col-time,.col-gate,.col-st{display:none}
+  .row.flight.feat{box-shadow:inset 3px 0 0 var(--green)}
+  .pass{grid-template-columns:1fr}
+  .pass .stub{border-left:none;border-top:2px dashed #cfc8b8}
+  .pass .stub::before,.pass .stub::after{display:none}
+  .barcode{height:40px}
+  .pax{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+  .clock{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.ticker div,.c.spin,.blink .c{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><small>SSR ✈ INTERNATIONAL · DATA TERMINAL</small><h1 id="name"></h1></div>
+    <div class="clock"><b id="clk">--:--</b><small>PHILADELPHIA · ET</small></div>
+  </header>
+
+  <div class="ticker"><div id="tick"></div></div>
+
+  <div class="terms" id="terms"></div>
+
+  <section class="board" aria-label="Projects">
+    <div class="row head">
+      <div class="col-time">TIME</div><div>FLIGHT</div><div>DESTINATION</div><div class="col-gate">GATE</div><div class="col-st">STATUS</div>
+    </div>
+    <div id="rows"></div>
+    <div class="foot"><span id="count"></span><span>Select a flight to view your boarding pass</span></div>
+  </section>
+
+  <div id="passSlot"></div>
+
+  <section class="pax">
+    <div class="card"><h3>PASSENGER INFORMATION</h3><div id="about"></div></div>
+    <div class="card"><h3>CONNECTIONS</h3><div class="links" id="links"></div></div>
+  </section>
+</div>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script src="projects.js"></script>
+<script>
+const P = window.PROFILE, PR = window.PROJECTS;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = () => innerWidth <= 820;
+const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%.-$";
+let filter = "ALL", selected = null;
+
+// Flight metadata derived from each project
+PR.forEach((p, i) => {
+  p._flight = "SS" + String(101 + i);
+  p._gate = (p.tags[0] || "--").toUpperCase();
+  p._time = (p.date || "TBA").toUpperCase().replace("FALL ", "F").replace("SPRING ", "S").replace("ONGOING", "LIVE").slice(0, 5);
+  const m0 = p.metrics[0], full = m0 ? (m0.value + " " + m0.label.split(" ").pop()) : "";
+  p._status = p.featured ? "BOARDING" : (m0 ? (full.length <= 10 ? full : m0.value) : "ON TIME");
+  p._stColor = p.featured ? "g" : (p.metrics[0] ? "y" : "");
+});
+
+// ---------- header ----------
+document.getElementById("name").innerHTML = `${esc(P.name)} <span>/ Departures</span>`;
+function tickClock(){
+  const t = new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/New_York"});
+  document.getElementById("clk").textContent = t;
+}
+tickClock(); setInterval(tickClock, 15000);
+const tickerBits = [`<em>NOW BOARDING:</em> ${esc(P.tagline)}`, ...P.about.map(esc), `<em>${PR.length} FLIGHTS</em> scheduled today`];
+document.getElementById("tick").innerHTML = tickerBits.join("  &nbsp;✈&nbsp;  ");
+
+// ---------- split-flap ----------
+function flap(text, len, color = ""){
+  const s = String(text).toUpperCase().padEnd(len).slice(0, len);
+  return `<span class="flap" data-t="${esc(s)}" data-col="${color}">` +
+    [...s].map(ch => `<span class="c ${color}">${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("") + `</span>`;
+}
+function animate(root){
+  if (reduce) return;
+  root.querySelectorAll(".flap").forEach(f => {
+    const target = f.dataset.t;
+    [...f.children].forEach((cell, i) => {
+      const want = target[i];
+      if (want === " ") return;
+      cell.classList.add("spin");
+      let n = 0, stop = 6 + Math.floor(Math.random() * 10) + i;
+      const iv = setInterval(() => {
+        if (++n >= stop){ clearInterval(iv); cell.textContent = want; cell.classList.remove("spin"); return; }
+        cell.textContent = CH[Math.floor(Math.random() * CH.length)];
+      }, 45);
+    });
+  });
+}
+
+// ---------- board ----------
+const tags = ["ALL", ...new Set(PR.flatMap(p => p.tags.map(t => t.toUpperCase())))];
+function renderTerms(){
+  document.getElementById("terms").innerHTML = `<label>TERMINAL</label>` +
+    tags.map(t => `<button class="term ${t===filter?"on":""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+}
+document.getElementById("terms").onclick = e => {
+  const b = e.target.closest(".term"); if (!b) return;
+  filter = b.dataset.t; renderTerms(); renderRows(true);
+};
+function renderRows(anim){
+  const m = mobile(), destLen = m ? 17 : 32, list = PR.filter(p => filter === "ALL" || p.tags.some(t => t.toUpperCase() === filter));
+  const rows = document.getElementById("rows");
+  rows.innerHTML = list.map(p => `
+    <div class="row flight ${p.featured?"feat":""} ${selected===p.id?"sel":""}" tabindex="0" role="button" data-id="${p.id}" aria-label="${esc(p.title)}">
+      <div class="col-time">${flap(p._time, 5)}</div>
+      <div>${flap(p._flight, 5, "y")}</div>
+      <div>${flap((p.board || p.title).replace(/[:–—]/g, " ").replace(/\s+/g," "), destLen)}</div>
+      <div class="col-gate">${flap(p._gate, 6)}</div>
+      <div class="col-st ${p.featured?"blink":""}">${flap(p._status, 10, p._stColor)}</div>
+    </div>`).join("");
+  document.getElementById("count").textContent = `${list.length} of ${PR.length} flights · Terminal ${filter}`;
+  if (anim) animate(rows);
+}
+document.getElementById("rows").addEventListener("click", e => { const r = e.target.closest(".flight"); if (r) openPass(r.dataset.id, true); });
+document.getElementById("rows").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ const r = e.target.closest(".flight"); if (r){ e.preventDefault(); openPass(r.dataset.id, true); } } });
+let rw = innerWidth; addEventListener("resize", () => { if ((rw <= 820) !== mobile()){ rw = innerWidth; renderRows(false); } });
+
+// ---------- boarding pass ----------
+function openPass(id, scroll){
+  const p = PR.find(x => x.id === id); if (!p) return;
+  selected = id; history.replaceState(null, "", "#" + id);
+  document.querySelectorAll(".flight").forEach(r => r.classList.toggle("sel", r.dataset.id === id));
+  const from = "SJU", to = (p.tags[0] || "DATA").slice(0, 4).toUpperCase();
+  document.getElementById("passSlot").innerHTML = `
+  <article class="pass" id="pass">
+    <div class="main">
+      <div class="band"><span>BOARDING PASS · <b>${esc(p._flight)}</b></span><button class="close" id="closeP">CLOSE ✕</button></div>
+      <div class="route"><span>${from}<small>Saint Joseph's</small></span><i></i><span>${esc(to)}<small>${esc(p.course || "Independent")}</small></span></div>
+      <h2>${esc(p.title)}</h2>
+      ${p.question ? `<div class="q">${esc(p.question)}</div>` : ""}
+      <p>${esc(p.summary)}</p>
+      ${p.metrics.length ? `<div class="fields">${p.metrics.map(m => `<div class="field"><small>${esc(m.label)}</small><b>${esc(m.value)}</b></div>`).join("")}</div>` : ""}
+      ${p.takeaways.length ? `<div class="sect">IN-FLIGHT NOTES · BUSINESS TAKEAWAYS</div><ul>${p.takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      ${p.images.length ? `<div class="sect">WINDOW VIEW · CHARTS</div><div class="shots">${p.images.map(im => `<figure class="shot" data-src="${esc(im.src)}"><img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy"><span>${esc(im.caption)}</span></figure>`).join("")}</div>` : ""}
+      <div class="btns">${p.links.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
+    </div>
+    <aside class="stub">
+      <div><div class="lbl">PASSENGER</div><div class="val">${esc(P.name.toUpperCase())}</div></div>
+      <div><div class="lbl">FLIGHT</div><div class="val">${esc(p._flight)}</div></div>
+      <div><div class="lbl">DEPARTED</div><div class="val">${esc(p.date || "TBA")}</div></div>
+      <div><div class="lbl">GATE</div><div class="val">${esc(p._gate)}</div></div>
+      <div><div class="lbl">CARRY-ON SKILLS</div><div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>
+      <div class="barcode" aria-hidden="true"></div>
+    </aside>
+  </article>`;
+  document.getElementById("closeP").onclick = () => { document.getElementById("passSlot").innerHTML = ""; selected = null; history.replaceState(null, "", location.pathname); document.querySelectorAll(".flight").forEach(r => r.classList.remove("sel")); };
+  document.querySelectorAll(".shot").forEach(s => s.onclick = () => { const lb = document.getElementById("lb"); lb.querySelector("img").src = s.dataset.src; lb.classList.add("on"); });
+  if (scroll) document.getElementById("pass").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+document.getElementById("lb").onclick = e => e.currentTarget.classList.remove("on");
+addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lb").classList.remove("on"); });
+
+// ---------- passenger info ----------
+document.getElementById("about").innerHTML = `<p><b>${esc(P.name)}</b>: ${esc(P.tagline)}</p>` + P.about.map(a => `<p>${esc(a)}</p>`).join("");
+const L = [];
+if (P.resume) L.push(["RÉSUMÉ", P.resume]);
+if (P.github) L.push(["GITHUB", P.github]);
+if (P.tableau) L.push(["TABLEAU", P.tableau]);
+if (P.linkedin) L.push(["LINKEDIN", P.linkedin]);
+if (P.email) L.push(["EMAIL", "mailto:" + P.email]);
+document.getElementById("links").innerHTML = L.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}<span>↗</span></a>`).join("");
+
+// ---------- boot ----------
+renderTerms(); renderRows(true);
+const start = PR.find(p => p.id === location.hash.slice(1)) || PR.find(p => p.featured);
+if (start) openPass(start.id, false);
+</script>
+</body>
+</html>

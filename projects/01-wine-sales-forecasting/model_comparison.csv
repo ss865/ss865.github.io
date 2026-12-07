@@ -1,0 +1,4 @@
+"Model","RMSE","MAE","MAPE"
+"ARIMA",2684.1,2031.7,9.4
+"ETS",2969.8,2098.2,9.8
+"Seasonal naive (baseline)",3114.2,2342.6,10.5
